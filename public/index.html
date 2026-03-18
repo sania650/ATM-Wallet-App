@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> VaultX</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏧</text></svg>">
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <link href="data:," rel="icon">
+</head>
+<body>
+
+  <!-- ── LOGIN SCREEN ── -->
+  <div id="screen-login" class="screen active">
+    <div class="login-box">
+
+      <!-- Fixed Header -->
+      <div class="login-header">
+        <div class="logo">VAULTX</div>
+        <p class="tagline">SECURE ATM &amp; WALLET SIMULATOR</p>
+      </div>
+
+      <!-- Dropdown Body -->
+      <div class="login-body">
+        <button class="accounts-toggle" id="accounts-toggle">
+          <span class="toggle-left">
+            <span class="toggle-icon">👤</span>
+            <span>SELECT ACCOUNT</span>
+          </span>
+          <span class="toggle-arrow">▼</span>
+        </button>
+        <div class="user-cards-wrapper" id="user-cards-wrapper">
+          <div class="user-cards" id="user-cards">
+            <p class="empty-msg" id="loading-users">Loading users...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fixed Footer -->
+      <div class="login-footer">
+        <button class="add-user-btn" id="add-user-btn">+ ADD NEW USER</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── ADD USER MODAL ── -->
+  <div class="add-user-modal" id="add-user-modal" style="display:none;">
+    <div class="add-user-box">
+      <h3 class="modal-title">NEW USER</h3>
+      <input type="text"   id="new-name"    class="text-input" placeholder="Full Name"           maxlength="20"/>
+      <input type="text"   id="new-pin"     class="text-input" placeholder="4-digit PIN"         maxlength="4" inputmode="numeric"/>
+      <input type="number" id="new-balance" class="text-input" placeholder="Opening Balance ($)" min="0"/>
+      <p class="form-error" id="form-error"></p>
+      <div class="form-btns">
+        <button class="cancel-btn" id="cancel-user-btn">CANCEL</button>
+        <button class="create-btn" id="create-user-btn">CREATE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PIN SCREEN ── -->
+  <div id="screen-pin" class="screen">
+    <div class="atm-frame">
+      <div class="atm-header">
+        <button class="back-btn" id="pin-back">← BACK</button>
+        <span class="logo-small">VAULT<span>X</span></span>
+      </div>
+      <div class="atm-body">
+        <p class="step-label">ENTER YOUR PIN</p>
+        <div class="pin-display">
+          <span class="pin-dot" id="pd0"></span>
+          <span class="pin-dot" id="pd1"></span>
+          <span class="pin-dot" id="pd2"></span>
+          <span class="pin-dot" id="pd3"></span>
+        </div>
+        <p class="pin-error" id="pin-error"></p>
+        <div class="numpad">
+          <button class="key" data-val="1">1</button>
+          <button class="key" data-val="2">2</button>
+          <button class="key" data-val="3">3</button>
+          <button class="key" data-val="4">4</button>
+          <button class="key" data-val="5">5</button>
+          <button class="key" data-val="6">6</button>
+          <button class="key" data-val="7">7</button>
+          <button class="key" data-val="8">8</button>
+          <button class="key" data-val="9">9</button>
+          <button class="key key-clear" data-val="C">C</button>
+          <button class="key" data-val="0">0</button>
+          <button class="key key-ok" data-val="OK">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DASHBOARD ── -->
+  <div id="screen-dashboard" class="screen">
+    <div class="dash-wrap">
+      <header class="dash-header">
+        <div class="logo-small">VAULTX</div>
+        <div class="user-badge">
+          <span class="badge-avatar" id="dash-avatar">A</span>
+          <span class="badge-name"   id="dash-name">Alice</span>
+        </div>
+        <button class="logout-btn" id="logout-btn">LOGOUT</button>
+      </header>
+      <div class="balance-card">
+        <div class="balance-label">AVAILABLE BALANCE</div>
+        <div class="balance-amount"><span id="dash-balance">$0.00</span></div>
+        <div class="balance-acct">ACC NO: <span id="dash-acct">****</span></div>
+        <div class="card-chip"></div>
+        <div class="card-shine"></div>
+      </div>
+      <div class="action-grid">
+        <button class="action-btn" id="btn-deposit">
+          <span class="action-icon">↓</span><span>DEPOSIT</span>
+        </button>
+        <button class="action-btn" id="btn-withdraw">
+          <span class="action-icon">↑</span><span>WITHDRAW</span>
+        </button>
+        <button class="action-btn " id="btn-transfer">
+          <span class="action-icon">⇄</span><span>TRANSFER</span>
+        </button>
+        <button class="action-btn" id="btn-history">
+          <span class="action-icon">≡</span><span>HISTORY</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DEPOSIT ── -->
+  <div id="screen-deposit" class="screen">
+    <div class="modal-frame">
+      <div class="modal-header">
+        <button class="back-btn modal-back">← BACK</button>
+        <span>DEPOSIT FUNDS</span>
+      </div>
+      <div class="modal-body">
+        <div class="amount-display" id="dep-display">$0</div>
+        <div class="quick-amounts">
+          <button class="quick-btn" data-amt="50">$50</button>
+          <button class="quick-btn" data-amt="100">$100</button>
+          <button class="quick-btn" data-amt="200">$200</button>
+          <button class="quick-btn" data-amt="500">$500</button>
+        </div>
+        <div class="numpad">
+          <button class="key" data-val="1">1</button><button class="key" data-val="2">2</button>
+          <button class="key" data-val="3">3</button><button class="key" data-val="4">4</button>
+          <button class="key" data-val="5">5</button><button class="key" data-val="6">6</button>
+          <button class="key" data-val="7">7</button><button class="key" data-val="8">8</button>
+          <button class="key" data-val="9">9</button>
+          <button class="key key-clear" data-val="C">C</button>
+          <button class="key" data-val="0">0</button>
+          <button class="key key-ok" data-val="OK">CONFIRM</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WITHDRAW ── -->
+  <div id="screen-withdraw" class="screen">
+    <div class="modal-frame">
+      <div class="modal-header">
+        <button class="back-btn modal-back">← BACK</button>
+        <span>WITHDRAW FUNDS</span>
+      </div>
+      <div class="modal-body">
+        <div class="amount-display" id="wd-display">$0</div>
+        <p class="avail-note">Available: <strong id="wd-avail">$0</strong></p>
+        <div class="quick-amounts">
+          <button class="quick-btn" data-amt="20">$20</button>
+          <button class="quick-btn" data-amt="50">$50</button>
+          <button class="quick-btn" data-amt="100">$100</button>
+          <button class="quick-btn" data-amt="200">$200</button>
+        </div>
+        <div class="numpad">
+          <button class="key" data-val="1">1</button><button class="key" data-val="2">2</button>
+          <button class="key" data-val="3">3</button><button class="key" data-val="4">4</button>
+          <button class="key" data-val="5">5</button><button class="key" data-val="6">6</button>
+          <button class="key" data-val="7">7</button><button class="key" data-val="8">8</button>
+          <button class="key" data-val="9">9</button>
+          <button class="key key-clear" data-val="C">C</button>
+          <button class="key" data-val="0">0</button>
+          <button class="key key-ok" data-val="OK">CONFIRM</button>
+        </div>
+        <p class="tx-error" id="wd-error"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TRANSFER ── -->
+  <div id="screen-transfer" class="screen">
+    <div class="modal-frame">
+      <div class="modal-header">
+        <button class="back-btn modal-back">← BACK</button>
+        <span>TRANSFER FUNDS</span>
+      </div>
+      <div class="modal-body">
+        <p class="field-label">SELECT RECIPIENT</p>
+        <div class="recipient-list" id="recipient-list"></div>
+        <p class="field-label" style="margin-top:1.5rem;">AMOUNT</p>
+        <div class="amount-display" id="tr-display">$0</div>
+        <p class="avail-note">Available: <strong id="tr-avail">$0</strong></p>
+        <div class="numpad">
+          <button class="key" data-val="1">1</button><button class="key" data-val="2">2</button>
+          <button class="key" data-val="3">3</button><button class="key" data-val="4">4</button>
+          <button class="key" data-val="5">5</button><button class="key" data-val="6">6</button>
+          <button class="key" data-val="7">7</button><button class="key" data-val="8">8</button>
+          <button class="key" data-val="9">9</button>
+          <button class="key key-clear" data-val="C">C</button>
+          <button class="key" data-val="0">0</button>
+          <button class="key key-ok" data-val="OK">SEND</button>
+        </div>
+        <p class="tx-error" id="tr-error"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HISTORY ── -->
+  <div id="screen-history" class="screen">
+    <div class="modal-frame history-frame">
+      <div class="modal-header">
+        <button class="back-btn modal-back">← BACK</button>
+        TRANSACTION HISTORY
+      </div>
+      <div class="modal-body">
+        <div class="history-list" id="history-list">
+          <p class="empty-msg">No transactions yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
